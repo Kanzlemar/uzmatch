@@ -1,72 +1,61 @@
-"""Executable checks for the README quickstarts.
-
-Each guide's first Python block is compared against a runnable fixture
-below and then executed, so a renamed import or a changed output fails
-the suite instead of quietly breaking the documented first run. Only
-platform line endings and a single final newline are normalized.
-"""
+"""Check the documented quickstarts without executing Markdown content."""
 
 import contextlib
+import inspect
 import io
 import re
 import unittest
 from pathlib import Path
+from textwrap import dedent
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# filename -> (quickstart source, expected stdout)
-QUICKSTARTS = {
-    "README.md": (
-        'from uzmatch import to_cyrillic, to_latin\n'
-        '\n'
-        'print(to_latin("Қўқон"))    # Qo‘qon\n'
-        'print(to_cyrillic("Qo‘qon"))  # Қўқон\n',
-        "Qo‘qon\nҚўқон\n",
-    ),
-    "README.uz.md": (
-        'from uzmatch import to_cyrillic, to_latin\n'
-        '\n'
-        "print(to_latin(\"Қўқон\"))     # Qo'qon\n"
-        "print(to_cyrillic(\"Qo'qon\"))  # Қўқон\n",
-        "Qo‘qon\nҚўқон\n",
-    ),
-}
 
-PYTHON_BLOCK = re.compile(r"```python\n(.*?)```", re.DOTALL)
+def english_example():
+    from uzmatch import finditer
+
+    text = "Тошкент — Ўзбекистон | O‘zbekiston"
+    for hit in finditer(text, "o'zbekiston"):
+        print(hit.start, hit.end, text[hit.start : hit.end])
+
+
+def uzbek_example():
+    from uzmatch import finditer
+
+    matn = "Yoʻnalishlar: Qo‘qon, Қўқон, Qarshi"
+    for natija in finditer(matn, "qoqon", loose=True):
+        print(natija.text)
+
+
+QUICKSTARTS = {"README.md": english_example, "README.uz.md": uzbek_example}
+PYTHON_BLOCK = re.compile(r"^```python\n(.*?)^```$", re.MULTILINE | re.DOTALL)
+OUTPUT_BLOCK = re.compile(r"^```text\n(.*?)^```$", re.MULTILINE | re.DOTALL)
 
 
 def normalize(text):
     """Normalize platform line endings and one final newline only."""
-    text = text.replace("\r\n", "\n").replace("\r", "\n")
-    if text.endswith("\n"):
-        text = text[:-1]
-    return text
+    return text.replace("\r\n", "\n").replace("\r", "\n").removesuffix("\n")
 
 
 class ReadmeQuickstartTests(unittest.TestCase):
     def test_quickstarts_match_fixtures_and_run(self):
-        for filename, (source, expected_output) in QUICKSTARTS.items():
+        for filename, example in QUICKSTARTS.items():
             with self.subTest(guide=filename):
                 guide = (ROOT / filename).read_text(encoding="utf-8")
-                match = PYTHON_BLOCK.search(guide)
-                self.assertIsNotNone(match, f"no Python block found in {filename}")
-                documented = match.group(1)
-                self.assertEqual(
-                    normalize(documented),
-                    normalize(source),
-                    f"quickstart in {filename} drifted from its fixture",
-                )
+                code = PYTHON_BLOCK.search(guide)
+                self.assertIsNotNone(code, f"no Python block found in {filename}")
+                output = OUTPUT_BLOCK.search(guide, code.end())
+                self.assertIsNotNone(output, f"no output block found in {filename}")
+
+                # Each fixture has a one-line signature followed by the exact example.
+                source = dedent(inspect.getsource(example).split("\n", 1)[1])
+                self.assertEqual(normalize(code[1]), normalize(source), filename)
 
                 stdout = io.StringIO()
                 with contextlib.redirect_stdout(stdout):
-                    exec(compile(source, filename, "exec"), {})
-                self.assertEqual(
-                    normalize(stdout.getvalue()),
-                    normalize(expected_output),
-                    f"quickstart in {filename} printed unexpected output",
-                )
+                    example()
+                self.assertEqual(normalize(stdout.getvalue()), normalize(output[1]), filename)
 
 
 if __name__ == "__main__":
     unittest.main()
-  
