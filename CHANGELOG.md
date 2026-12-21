@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Match the new Uzbek Latin letters `ö`, `ğ`, `ş` and `ç` with `oʻ`, `gʻ`, `sh`, `ch` and their Cyrillic forms. Rebuild stored keys if your data includes any of these letters, including in names from other languages.
+
 ## 0.2.1
 
 - The CLI now names the file or `stdin` when it encounters invalid UTF-8. It no longer reports a misleading byte offset inside a read buffer. Missing files still produce the operating system's error message. Both errors exit with code 2.

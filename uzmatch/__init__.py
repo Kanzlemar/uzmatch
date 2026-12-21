@@ -43,9 +43,20 @@ _CYR = {
     "ғ": "g'",
     "ҳ": "h",
 }
+# The 2026 Latin alphabet replaces oʻ, gʻ, sh and ch with single letters.
+_NEW_LATIN = {"ö": "o'", "ğ": "g'", "ş": "sh", "ç": "ch"}
+_LETTERS = _CYR | _NEW_LATIN
 _MARKS = frozenset("'ʻʼ‘’`´ʹ＇")
 _BEFORE_YE = frozenset("аеёиоуэюяўъь")
-_COMBINING = {("у", "\u0306"): "ў", ("и", "\u0306"): "й", ("е", "\u0308"): "ё"}
+_COMBINING = {
+    ("у", "\u0306"): "ў",
+    ("и", "\u0306"): "й",
+    ("е", "\u0308"): "ё",
+    ("o", "\u0308"): "ö",
+    ("g", "\u0306"): "ğ",
+    ("s", "\u0327"): "ş",
+    ("c", "\u0327"): "ç",
+}
 
 
 @dataclass(frozen=True)
@@ -76,7 +87,7 @@ def _units(text: str, loose: bool) -> Iterator[tuple[int, int, str]]:
         elif ch == "е" and (not previous.isalpha() or previous in _BEFORE_YE):
             key = "ye"
         else:
-            key = _CYR.get(ch, ch)
+            key = _LETTERS.get(ch, ch)
         previous = ch
         if loose:
             key = key.replace("'", "")

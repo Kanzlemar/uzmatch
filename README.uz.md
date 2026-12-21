@@ -35,6 +35,7 @@ Qo‘qon
 - `natija.end` topilgan soʻzdan keyingi oʻrin. `matn[natija.start:natija.end]` asl matndan aynan shu boʻlakni oladi.
 - `whole_word=True` bilan `Toshkent` soʻrovi `Toshkentda` soʻzining ichidan natija qaytarmaydi.
 - `loose=True` tutuq va harf belgilarini hisobga olmaydi. Masalan, `olma` va `oʻlma` bir xil chiqishi mumkin. Bu rejimni faqat kerak boʻlganda yoqing.
+- Yangi alifbodagi `ö`, `ğ`, `ş`, `ç` harflari `oʻ`, `gʻ`, `sh`, `ch` bilan bir xil qidiriladi. Masalan, `toshkent` soʻrovi `Toşkent` va `Тошкент` soʻzlarini topadi.
 
 ## Saytda topilgan soʻzni ajratib koʻrsatish
 

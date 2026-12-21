@@ -48,6 +48,7 @@ Pass plain text. The function escapes both matched and unmatched text and return
 | `Qo‘qon Қўқон` | `qoqon` | `loose=True` | `Qo‘qon`, `Қўқон` |
 | `Тошкентда Toshkent` | `toshkent` | `whole_word=True` | `Toshkent` |
 | `olma oʻlma` | `olma` | default | `olma` |
+| `Toşkent Тошкент` | `toshkent` | default | `Toşkent`, `Тошкент` |
 
 `finditer(text, query, *, loose=False, whole_word=False)` yields non-overlapping `Match(start, end, text)` objects in order. Offsets are Python string indices, with the end excluded. They count Unicode code points, not bytes. An empty search key raises `ValueError` when iteration starts.
 
@@ -84,6 +85,7 @@ If you see `places.txt: invalid UTF-8 input`, reopen the named file with its ori
 ## Matching rules and limits
 
 - Matching is literal and case insensitive. Straight, curly and modifier apostrophes share one search key. Latin `oʻ` and `gʻ` remain distinct from `o` and `g` by default. A quote immediately after o or g can be interpreted as a letter mark.
+- The new Latin letters `ö`, `ğ`, `ş`, `ç` share keys with `oʻ`, `gʻ`, `sh`, `ch`. This also applies to other languages, so `Köln` has the key `ko'ln`. A match cannot start or end inside a single new letter.
 - `loose=True` ignores apostrophes and can merge different words. Keep the source text for display and avoid using these keys as unique identifiers.
 - Cyrillic `ш`, `ч`, `ц` map to `sh`, `ch`, `ts`. A match cannot start or end inside a single expanded Cyrillic character. The soft sign is ignored. Initial `е` and `е` after vowels or signs map to `ye`.
 - These are search heuristics. Spelling exceptions, suffix removal, typo correction and translation are outside the scope of this release.
