@@ -1,0 +1,29 @@
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+
+class CLIFileTests(unittest.TestCase):
+    def test_bom_blank_line_and_crlf(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "city names.txt"
+            path.write_bytes("Тошкент\r\n\r\n🚆 Toshkent\r\n".encode("utf-8-sig"))
+            result = subprocess.run(
+                [sys.executable, "-m", "uzmatch", "toshkent", str(path)],
+                input="Buxoro\n",
+                encoding="utf-8",
+                capture_output=True,
+            )
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stderr, "")
+        self.assertEqual(
+            [json.loads(line) for line in result.stdout.splitlines()],
+            [
+                {"line": 1, "start": 0, "end": 7, "text": "Тошкент"},
+                {"line": 3, "start": 2, "end": 10, "text": "Toshkent"},
+            ],
+        )
