@@ -13,6 +13,7 @@ class CLIFileTests(unittest.TestCase):
             path.write_bytes("Тошкент\r\n\r\n🚆 Toshkent\r\n".encode("utf-8-sig"))
             result = subprocess.run(
                 [sys.executable, "-m", "uzmatch", "toshkent", str(path)],
+                check=False,
                 input="Buxoro\n",
                 encoding="utf-8",
                 capture_output=True,
