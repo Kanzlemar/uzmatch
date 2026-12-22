@@ -4,10 +4,12 @@ You can write issues in English or Uzbek. A short example of a missed match or a
 
 ## Pick a first contribution
 
+[Start with issues that have no assignee or comments](https://github.com/ravshanbek-ds/uzmatch/issues?q=is%3Aopen%20is%3Aissue%20label%3A%22good%20first%20issue%22%20no%3Aassignee%20comments%3A0). If you already have a use case, try [HTML highlighting](https://github.com/ravshanbek-ds/uzmatch/issues/35) or [handling CLI exit codes](https://github.com/ravshanbek-ds/uzmatch/issues/37).
+
 | If you like | Try | Target branch |
 | --- | --- | --- |
-| Python and data | [Group CSV rows without losing duplicate names](https://github.com/ravshanbek-ds/uzmatch/issues/2) | `main` |
-| Uzbek spelling | [Test Cyrillic letters and uppercase forms](https://github.com/ravshanbek-ds/uzmatch/issues/9) | `main` |
+| Python and data | [Rebuild saved search keys after an upgrade](https://github.com/ravshanbek-ds/uzmatch/issues/36) | `main` |
+| CLI tests | [Count whole words in mixed scripts](https://github.com/ravshanbek-ds/uzmatch/issues/34) | `main` |
 | Browser accessibility | [Improve the copy button on phones](https://github.com/ravshanbek-ds/uzmatch/issues/12) | `gh-pages` |
 | Writing in Uzbek | [Guide a new contributor through their first PR](https://github.com/ravshanbek-ds/uzmatch/issues/16) | `main` |
 

@@ -4,6 +4,8 @@
 
 Python 3.10 yoki yangiroq · MIT · Qoʻshimcha kutubxona talab qilinmaydi
 
+**[UzMatch 0.3.0](https://pypi.org/project/uzmatch/0.3.0/)** · `oʻzbekiston` deb qidirsangiz, `Ўзбекистон`, `O‘zbekiston` va `Özbekiston` topiladi. `--count` barcha mosliklarni sanaydi. [Birinchi vazifangizni tanlang](https://github.com/ravshanbek-ds/uzmatch/issues?q=is%3Aopen%20is%3Aissue%20label%3A%22good%20first%20issue%22%20no%3Aassignee%20comments%3A0).
+
 UzMatch lotin va kirill yozuvidagi oʻzbekcha matndan soʻz qidiradi. Masalan, mijoz `qoqon` deb yozsa, katalogdagi `Qo‘qon` va `Қўқон` nomlarini topish mumkin. Natijada katalogdagi asl yozuv saqlanadi.
 
 ## Oʻrnatish
@@ -89,7 +91,7 @@ Xatoga duch kelsangiz, [misol yuboring](https://github.com/ravshanbek-ds/uzmatch
 
 ## Birinchi hissangiz
 
-[Ochiq vazifalardan birini tanlang](https://github.com/ravshanbek-ds/uzmatch/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22). Masalan, [soʻz chegaralarini tekshiring](https://github.com/ravshanbek-ds/uzmatch/issues/3), [CSV bilan ishlashni koʻrsating](https://github.com/ravshanbek-ds/uzmatch/issues/2) yoki [oʻzbekcha yoʻriqnoma yozing](https://github.com/ravshanbek-ds/uzmatch/issues/16).
+[Ochiq vazifalardan birini tanlang](https://github.com/ravshanbek-ds/uzmatch/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22). Masalan, [CLI natijalarini sanashni tekshiring](https://github.com/ravshanbek-ds/uzmatch/issues/34), [HTML natijasini ajratib koʻrsating](https://github.com/ravshanbek-ds/uzmatch/issues/35) yoki [oʻzbekcha yoʻriqnoma yozing](https://github.com/ravshanbek-ds/uzmatch/issues/16).
 
 1. Izohlarda kimdir vazifani boshlaganini tekshiring. Boʻsh boʻlsa, qanday yechim taklif qilayotganingizni yozing.
 2. Python va qoʻllanma uchun `main`, demo sayt uchun `gh-pages` tarmogʻidan boshlang.

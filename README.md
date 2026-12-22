@@ -6,6 +6,8 @@
 
 Python 3.10+ · MIT · No runtime dependencies
 
+**[UzMatch 0.3.0](https://pypi.org/project/uzmatch/0.3.0/)** · One query for `oʻzbekiston` finds `Ўзбекистон`, `O‘zbekiston` and `Özbekiston`. Use `--count` to count matches across lines. [Find a first task](https://github.com/ravshanbek-ds/uzmatch/issues?q=is%3Aopen%20is%3Aissue%20label%3A%22good%20first%20issue%22%20no%3Aassignee%20comments%3A0) or [read the contribution guide](https://github.com/ravshanbek-ds/uzmatch/blob/main/CONTRIBUTING.md).
+
 A customer types `o'zbekiston`. The document says `Ўзбекистон`. UzMatch returns the exact substring and its location, even when one Cyrillic character expands into several Latin characters.
 
 ```python
@@ -106,7 +108,7 @@ If you see `places.txt: invalid UTF-8 input`, reopen the named file with its ori
 
 ## Contribute
 
-**New to open source?** [Choose a first issue](https://github.com/ravshanbek-ds/uzmatch/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22). You can write in Uzbek or English. Try a [whole-word test](https://github.com/ravshanbek-ds/uzmatch/issues/3), a [CSV example](https://github.com/ravshanbek-ds/uzmatch/issues/2), or a [browser accessibility fix](https://github.com/ravshanbek-ds/uzmatch/issues/12). Check the comments before starting, share your approach and link the issue in your pull request.
+**New to open source?** [Choose a first issue](https://github.com/ravshanbek-ds/uzmatch/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22). You can write in Uzbek or English. Try a [CLI counting test](https://github.com/ravshanbek-ds/uzmatch/issues/34), an [HTML highlighting example](https://github.com/ravshanbek-ds/uzmatch/issues/35), or a [browser accessibility fix](https://github.com/ravshanbek-ds/uzmatch/issues/12). Check the comments before starting, share your approach and link the issue in your pull request.
 
 Use `main` for the Python package and guides. For browser tasks, start from `gh-pages` and target `gh-pages` when opening the PR.
 
