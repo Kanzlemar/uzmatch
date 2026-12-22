@@ -60,6 +60,18 @@ Bir nechta yozuv bir xil kalit berishi mumkin. Jadvalda asl nomni ham saqlang. D
 
 ## Faylda tekshirish
 
+Defis bilan boshlanuvchi soʻrovni qidirish uchun uning oldiga `--` qoʻying (masalan, `--whole-word` kabi bayroqlarni `--` dan oldin yozing):
+
+```sh
+python -m uzmatch -- -test
+```
+
+Kirish qatori `a -test b` boʻlsa, natija:
+
+```jsonl
+{"line": 1, "start": 2, "end": 7, "text": "-test"}
+```
+
 Loyiha papkasida quyidagi buyruqlarni bajaring.
 
 ```sh

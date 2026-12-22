@@ -28,3 +28,17 @@ class CLIFileTests(unittest.TestCase):
                 {"line": 3, "start": 2, "end": 10, "text": "Toshkent"},
             ],
         )
+
+    def test_dash_query_after_separator(self):
+        result = subprocess.run(
+            [sys.executable, "-m", "uzmatch", "--", "--help"],
+            check=False,
+            input="a --help b\n",
+            encoding="utf-8",
+            capture_output=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(
+            [json.loads(line) for line in result.stdout.splitlines()],
+            [{"line": 1, "start": 2, "end": 8, "text": "--help"}],
+        )
