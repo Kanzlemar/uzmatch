@@ -73,11 +73,11 @@ class SearchTests(unittest.TestCase):
 
 
 class CLITests(unittest.TestCase):
-    def invoke(self, *args):
+    def invoke(self, *args, text="Китоб\nТошкент!\n"):
         return subprocess.run(
             [sys.executable, "-m", "uzmatch", *args],
             check=False,
-            input="Китоб\nТошкент!\n",
+            input=text,
             encoding="utf-8",
             capture_output=True,
         )
@@ -88,6 +88,21 @@ class CLITests(unittest.TestCase):
         self.assertEqual(
             json.loads(r.stdout), {"line": 2, "start": 0, "end": 7, "text": "Тошкент"}
         )
+
+    def test_count_spans_across_scripts(self):
+        result = self.invoke("--count", "olma", text="olma olma\nолма\n")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout, "3\n")
+
+    def test_count_no_results(self):
+        result = self.invoke("Buxoro", "--count")
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(result.stdout, "0\n")
+
+    def test_count_invalid_query(self):
+        result = self.invoke("--count", "'", "--loose")
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(result.stdout, "")
 
     def test_no_results(self):
         self.assertEqual(self.invoke("Buxoro").returncode, 1)

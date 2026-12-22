@@ -78,6 +78,8 @@ uzmatch toshkent examples/places.txt --whole-word
 {"line": 2, "start": 13, "end": 21, "text": "Toshkent"}
 ```
 
+Use `uzmatch olma --count` to print only the number of matches. Two occurrences on one line and one on the next produce `3`. A miss prints `0` and exits with code 1.
+
 The CLI processes one line at a time. Line numbers start at 1, and offsets start at 0 on each line. Exit codes are 0 for matches, 1 for no matches, and 2 for invalid input. Use `--loose` for queries typed without apostrophes.
 
 To search for a literal query that starts with a dash, put `--` before it so it is not read as an option (put flags such as `--whole-word` before the `--`):
