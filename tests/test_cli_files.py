@@ -42,3 +42,29 @@ class CLIFileTests(unittest.TestCase):
             [json.loads(line) for line in result.stdout.splitlines()],
             [{"line": 1, "start": 2, "end": 8, "text": "--help"}],
         )
+
+    def test_count_whole_words_across_mixed_scripts_in_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "mixed scripts.txt"
+            path.write_text("Toshkent Тошкентда\nТошкент\n", encoding="utf-8")
+            for arguments, expected in (
+                (["--count"], "3\n"),
+                (["--count", "--whole-word"], "2\n"),
+            ):
+                with self.subTest(arguments=arguments):
+                    result = subprocess.run(
+                        [
+                            sys.executable,
+                            "-m",
+                            "uzmatch",
+                            "toshkent",
+                            str(path),
+                            *arguments,
+                        ],
+                        check=False,
+                        encoding="utf-8",
+                        capture_output=True,
+                    )
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertEqual(result.stdout, expected)
+                    self.assertEqual(result.stderr, "")
