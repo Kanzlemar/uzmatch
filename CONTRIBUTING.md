@@ -1,6 +1,6 @@
 # Contributing to UzMatch
 
-You can write issues in English or Uzbek. A short example of a missed match or a false match is useful even without a patch.
+You can write issues in English or Uzbek. O‘zbekcha qo‘llanma uchun [CONTRIBUTING.uz.md](CONTRIBUTING.uz.md) sahifasiga qarang. A short example of a missed match or a false match is useful even without a patch.
 
 ## Pick a first contribution
 

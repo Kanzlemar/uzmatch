@@ -28,6 +28,12 @@ def uzbek_example():
 
 
 QUICKSTARTS = {"README.md": english_example, "README.uz.md": uzbek_example}
+
+
+class ContributingGuideTests(unittest.TestCase):
+    def test_contributing_uz_linked(self):
+        readme = (ROOT / "CONTRIBUTING.md").read_text(encoding="utf-8")
+        self.assertIn("CONTRIBUTING.uz.md", readme)
 PYTHON_BLOCK = re.compile(r"^```python\n(.*?)^```$", re.MULTILINE | re.DOTALL)
 OUTPUT_BLOCK = re.compile(r"^```text\n(.*?)^```$", re.MULTILINE | re.DOTALL)
 
