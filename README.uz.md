@@ -91,7 +91,7 @@ Xatoga duch kelsangiz, [misol yuboring](https://github.com/ravshanbek-ds/uzmatch
 
 ## Birinchi hissangiz
 
-[Ochiq vazifalardan birini tanlang](https://github.com/ravshanbek-ds/uzmatch/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22). Masalan, [CLI natijalarini sanashni tekshiring](https://github.com/ravshanbek-ds/uzmatch/issues/34), [HTML natijasini ajratib koʻrsating](https://github.com/ravshanbek-ds/uzmatch/issues/35) yoki [oʻzbekcha yoʻriqnoma yozing](https://github.com/ravshanbek-ds/uzmatch/issues/16).
+[Ochiq vazifalardan birini tanlang](https://github.com/ravshanbek-ds/uzmatch/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22). Masalan, [ketma-ket tutuq belgilarini sinang](https://github.com/ravshanbek-ds/uzmatch/issues/19), [HTML natijasini ajratib koʻrsating](https://github.com/ravshanbek-ds/uzmatch/issues/35) yoki [oʻzbekcha yoʻriqnoma yozing](https://github.com/ravshanbek-ds/uzmatch/issues/16).
 
 1. Izohlarda kimdir vazifani boshlaganini tekshiring. Boʻsh boʻlsa, qanday yechim taklif qilayotganingizni yozing.
 2. Python va qoʻllanma uchun `main`, demo sayt uchun `gh-pages` tarmogʻidan boshlang.

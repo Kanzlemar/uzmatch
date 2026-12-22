@@ -9,7 +9,7 @@ You can write issues in English or Uzbek. A short example of a missed match or a
 | If you like | Try | Target branch |
 | --- | --- | --- |
 | Python and data | [Rebuild saved search keys after an upgrade](https://github.com/ravshanbek-ds/uzmatch/issues/36) | `main` |
-| CLI tests | [Count whole words in mixed scripts](https://github.com/ravshanbek-ds/uzmatch/issues/34) | `main` |
+| Python tests | [Check match positions around repeated apostrophes](https://github.com/ravshanbek-ds/uzmatch/issues/19) | `main` |
 | Browser accessibility | [Improve the copy button on phones](https://github.com/ravshanbek-ds/uzmatch/issues/12) | `gh-pages` |
 | Writing in Uzbek | [Guide a new contributor through their first PR](https://github.com/ravshanbek-ds/uzmatch/issues/16) | `main` |
 

@@ -108,7 +108,7 @@ If you see `places.txt: invalid UTF-8 input`, reopen the named file with its ori
 
 ## Contribute
 
-**New to open source?** [Choose a first issue](https://github.com/ravshanbek-ds/uzmatch/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22). You can write in Uzbek or English. Try a [CLI counting test](https://github.com/ravshanbek-ds/uzmatch/issues/34), an [HTML highlighting example](https://github.com/ravshanbek-ds/uzmatch/issues/35), or a [browser accessibility fix](https://github.com/ravshanbek-ds/uzmatch/issues/12). Check the comments before starting, share your approach and link the issue in your pull request.
+**New to open source?** [Choose a first issue](https://github.com/ravshanbek-ds/uzmatch/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22). You can write in Uzbek or English. Try a [test for consecutive apostrophes](https://github.com/ravshanbek-ds/uzmatch/issues/19), an [HTML highlighting example](https://github.com/ravshanbek-ds/uzmatch/issues/35), or a [browser accessibility fix](https://github.com/ravshanbek-ds/uzmatch/issues/12). Check the comments before starting, share your approach and link the issue in your pull request.
 
 Use `main` for the Python package and guides. For browser tasks, start from `gh-pages` and target `gh-pages` when opening the PR.
 
