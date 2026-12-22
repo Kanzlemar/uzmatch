@@ -80,6 +80,18 @@ uzmatch toshkent examples/places.txt --whole-word
 
 The CLI processes one line at a time. Line numbers start at 1, and offsets start at 0 on each line. Exit codes are 0 for matches, 1 for no matches, and 2 for invalid input. Use `--loose` for queries typed without apostrophes.
 
+To search for a literal query that starts with a dash, put `--` before it so it is not read as an option (put flags such as `--whole-word` before the `--`):
+
+```sh
+python -m uzmatch -- -test
+```
+
+With the input line `a -test b`, this prints:
+
+```jsonl
+{"line": 1, "start": 2, "end": 7, "text": "-test"}
+```
+
 If you see `places.txt: invalid UTF-8 input`, reopen the named file with its original encoding and save a copy as UTF-8. For `stdin: invalid UTF-8 input`, check the encoding of the program sending text to UzMatch. When processing a stream, check the exit code even if some matches have already printed.
 
 ## Matching rules and limits
