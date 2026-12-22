@@ -1,8 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
 
 - Match the new Uzbek Latin letters `ö`, `ğ`, `ş` and `ç` with `oʻ`, `gʻ`, `sh`, `ch` and their Cyrillic forms. Rebuild stored keys if your data includes any of these letters, including in names from other languages.
+- Use `uzmatch olma --count` to print the number of matches across all lines. A miss prints `0` and exits with code 1.
+- See the new examples for strict-first search, snippets in the original text and UTF-16 offsets for JavaScript. Both CLI guides now explain how to search for a query starting with a dash.
+- Expand regression coverage for Cyrillic letters in both cases, whole-word boundaries, file input and the README examples.
 
 ## 0.2.1
 
