@@ -69,6 +69,8 @@ python -m unittest discover -s tests -v
 
 Birinchi buyruq har bir natijani alohida JSON qatorida chiqaradi. `line` birinchi qator uchun 1 dan, `start` esa har bir qator ichida 0 dan boshlanadi. Qidiruv kompyuteringizda ishlaydi.
 
+Faqat mosliklar sonini chiqarish uchun `python -m uzmatch olma --count` buyrugʻidan foydalaning. Birinchi qatorda ikkita, ikkinchi qatorda bitta moslik topilsa, natija `3` boʻladi. Moslik topilmasa, dastur `0` ni chiqaradi va 1 kodi bilan tugaydi.
+
 `places.txt: invalid UTF-8 input` xabari chiqsa, faylni asl kodlashida oching va nusxasini UTF-8 formatida saqlang. `stdin: invalid UTF-8 input` chiqsa, UzMatch’ga matn uzatayotgan dastur sozlamasini tekshiring. Xatodan oldin ayrim natijalar ekranga chiqqan boʻlishi mumkin. Har ikki holatda dastur 2 kodi bilan tugaydi.
 
 Xatoga duch kelsangiz, [misol yuboring](https://github.com/ravshanbek-ds/uzmatch/issues/new?template=matching.md). Matn, soʻrov va kutilgan natijani yozing. Shaxsiy maʼlumotlarni kiritmang.

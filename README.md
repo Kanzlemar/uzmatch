@@ -78,6 +78,8 @@ uzmatch toshkent examples/places.txt --whole-word
 {"line": 2, "start": 13, "end": 21, "text": "Toshkent"}
 ```
 
+Use `uzmatch olma --count` to print only the number of matches. Two occurrences on one line and one on the next produce `3`. A miss prints `0` and exits with code 1.
+
 The CLI processes one line at a time. Line numbers start at 1, and offsets start at 0 on each line. Exit codes are 0 for matches, 1 for no matches, and 2 for invalid input. Use `--loose` for queries typed without apostrophes.
 
 If you see `places.txt: invalid UTF-8 input`, reopen the named file with its original encoding and save a copy as UTF-8. For `stdin: invalid UTF-8 input`, check the encoding of the program sending text to UzMatch. When processing a stream, check the exit code even if some matches have already printed.

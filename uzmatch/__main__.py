@@ -27,10 +27,11 @@ def main() -> int:
     )
     parser.add_argument("--loose", action="store_true", help="Ignore apostrophes")
     parser.add_argument("--whole-word", action="store_true", help="Require word boundaries")
+    parser.add_argument("--count", action="store_true", help="Print only the total match count")
     args = parser.parse_args()
     if not search_key(args.query, loose=args.loose):
         parser.error("query has no searchable characters")
-    found = False
+    count = 0
     try:
         with (
             nullcontext(sys.stdin)
@@ -41,14 +42,17 @@ def main() -> int:
                 for match in finditer(
                     raw.rstrip("\r\n"), args.query, loose=args.loose, whole_word=args.whole_word
                 ):
-                    print(json.dumps({"line": line, **asdict(match)}, ensure_ascii=False))
-                    found = True
+                    count += 1
+                    if not args.count:
+                        print(json.dumps({"line": line, **asdict(match)}, ensure_ascii=False))
     except UnicodeDecodeError:
         name = "stdin" if args.file == "-" else args.file
         parser.error(f"{name}: invalid UTF-8 input")
     except (OSError, UnicodeError) as exc:
         parser.error(str(exc))
-    return 0 if found else 1
+    if args.count:
+        print(count)
+    return 0 if count else 1
 
 
 if __name__ == "__main__":
